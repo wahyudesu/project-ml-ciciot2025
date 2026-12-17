@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(echo:*)",
+      "Shell(find:*)",
+      "Shell(for:*)",
+      "Shell(do:*)",
+      "Shell(unzip:*)",
+      "Shell(sed:*)",
+      "Shell(done:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

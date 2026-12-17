@@ -1,6 +1,6 @@
 # QNA — Pertanyaan dan Jawaban
 
-Dokumen ini berisi pertanyaan kritis حول penelitian dan jawaban yang telah dibahas. Setiap jawaban didukung oleh referensi dari paper terkait.
+Dokumen ini berisi pertanyaan kritis tentang penelitian dan jawaban yang telah dibahas. Setiap jawaban didukung oleh referensi dari paper terkait.
 
 ---
 
@@ -107,6 +107,8 @@ Alasannya by design — ketiganya dipilih karena representasi kompleksitas ensem
 
 Deep learning tidak dimasukkan bukan karena performanya buruk, tapi karena tujuan penelitian ini adalah mengukur generalization gap dan feature robustness, bukan mencari arsitektur terbaik. DT/RF/XGBoost juga lebih interpretable sehingga analisis fitur lebih mudah dilakukan.
 
+Catatan: Linear Discriminant Analysis (LDA) sempat ada di daftar model awal sebagai baseline paling sederhana untuk mengukur tingkat kesulitan tugas, tetapi tidak dipakai di desain final karena fokus penelitian adalah perbandingan kompleksitas ensemble pohon (DT → RF → XGBoost).
+
 ---
 
 ## Q7: Bagaimana skema train/test cross-dataset yang dirancang?
@@ -160,4 +162,3 @@ Beberapa keterbatasan yang sudah disadari sejak awal:
 SVM memang sering muncul di literatur [3][4][5][8][10][15], tapi performa di CICIoT2023 tidak kompetitif dibanding RF dan XGBoost — dan SVM sangat bergantung pada feature scaling; Firdaus et al. [10] membuktikan performanya turun signifikan tanpa normalisasi. Lebih penting lagi, SVM tidak masuk dalam kerangka perbandingan ensemble complexity yang menjadi rationale utama pemilihan algoritma.
 
 LightGBM muncul di [8] dengan hasil anomali — akurasi hanya 36,01% yang mengindikasikan masalah konfigurasi, bukan kelemahan algoritmanya. Sebagai varian boosting, LightGBM secara konseptual serupa dengan XGBoost; memasukkan keduanya akan redundan untuk pertanyaan penelitian ini.
-
