@@ -7,7 +7,8 @@
       "Shell(do:*)",
       "Shell(unzip:*)",
       "Shell(sed:*)",
-      "Shell(done:*)"
+      "Shell(done:*)",
+      "Shell(python3 -c import docx; print('python-docx ok') 2 >& 1)"
     ],
     "deny": [],
     "defaultMode": "default"

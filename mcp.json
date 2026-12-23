@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "zotero": {
+      "name": "zotero", "type": "stdio", "isActive": true,
+      "command": "zotero-mcp", "args": [],
+      "env": { "ZOTERO_LOCAL": "true" }
+    }
+  }
+}
