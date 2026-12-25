@@ -1,3 +1,7 @@
+# TODO — Kerja Umum
+
+Task kerja umum (agents + human). Task khusus penulisan dokumen ada di [documents/TODO.md](documents/TODO.md).
+
 ## agents
 
 - pastikan bahwa progres di 3.progres itu sesuai dgn di panduan, fokus ke bab 3 nya dulu, karena masih kurang teratur sub bab dan headingsnya

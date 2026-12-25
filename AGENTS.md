@@ -1,58 +1,84 @@
-# CLAUDE.md
+# AGENTS.md — Panduan Kerja AI
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Proyek Akhir (Sarjana Terapan) tentang **cross-dataset evaluation** model deteksi
+intrusi berbasis machine learning: model dilatih pada **CICIoT2023** (IoT konsumen,
+105 perangkat, 33 skenario serangan) lalu diuji generalisasinya pada **DataSense /
+CIC IIoT 2025** (IIoT industri, sensor Arduino + trafik jaringan).
 
-## Tentang Proyek
+Pertanyaan inti: seberapa besar *generalization gap* antara domain IoT konsumen
+dan IIoT industri?
 
-Penelitian Proyek Akhir (Sarjana Terapan) tentang **cross-dataset evaluation** model deteksi intrusi berbasis machine learning: model dilatih pada **CICIoT2023** (IoT konsumen, 105 perangkat, 33 skenario serangan) lalu diuji generalisasinya pada **DataSense / CIC IIoT 2025** (IIoT industri, sensor Arduino + trafik jaringan). Pertanyaan inti: seberapa besar *generalization gap* antara domain IoT konsumen dan IIoT industri?
+## Fakta kunci
 
-**Model yang digunakan:** Decision Tree → Random Forest → XGBoost (dipilih untuk membandingkan kompleksitas ensemble: pohon tunggal → bagging → boosting).
+- **Model:** Decision Tree → Random Forest → XGBoost (pohon tunggal → bagging → boosting).
+- **Metrik utama:** Macro F1 (distribusi kelas sangat tidak seimbang).
+- **Kelas bersama (5):** DDoS, DoS, Recon, Brute Force, Benign.
+- **Pipeline:** CICIoT2023 → cleaning → random undersampling (437.853 sampel/kelas)
+  → Gini feature selection (48 → 10 fitur) → Min-Max → train. DataSense → cleaning
+  → feature alignment (10 fitur) → Min-Max (parameter dari CICIoT2023) → test.
+- **Generalization gap:** ΔMacro F1 = Macro F1_in − Macro F1_cross.
+- **Sitasi:** `[N]` di teks merujuk entri `[N]` di `references/references-paper.md`.
 
-**Metrik utama:** Macro F1 (bukan akurasi, karena distribusi kelas sangat tidak seimbang).
-
-## Sistem Anotasi di Markdown
-
-Konvensi ini digunakan di semua dokumen penulisan (proposal, buku, dll.):
-
-| Penanda | Makna |
-|---------|-------|
-| `%%[...]%%` | Constraint wajib dari institusi — jadikan acuan saat generate konten dari bagian ini |
-| `==...==` | Prompt, konteks, dan inti poin dari penulis — gunakan sebagai dasar sebelum generate |
-| Teks biasa | Konten asli/final — pertahankan apa adanya |
-
-## Navigasi Repo
-
-```
-documents/
-├── proposal/
-│   └── proposal markdown.md   ← dokumen utama yang sedang dikerjakan
-├── PLAN.md                    ← rencana dan prioritas penelitian
-├── QNA.md                     ← FAQ metodologi + rationale keputusan penelitian
-└── TODO.md                    ← task list aktif
-
-references/
-├── references-paper.md        ← bibliografi 29 paper (kategorisasi + notes per paper)
-├── references-code.md         ← 3 repo GitHub referensi implementasi
-├── gap-penelitian.md          ← alasan penelitian & celah literatur
-└── paper/                     ← PDF paper (naming: {nomor}_{Author}_{Keywords}_{Journal}_{Year}.pdf)
-```
-
-**Bacaan pertama yang disarankan:** `documents/QNA.md` → berisi rationale metodologi yang sudah divalidasi (kenapa cross-dataset, kenapa DT/RF/XGBoost, kenapa Macro F1, dsb.).
-
-## Konteks Proposal
-
-`documents/proposal/proposal markdown.md` adalah sumber kebenaran tunggal untuk proposal. Dokumen `.docx` di folder yang sama adalah export — jangan edit manual, selalu generate ulang dari markdown.
-
-Referensi dikutip dengan nomor `[N]` yang merujuk ke `references/references-paper.md`. Paper fisiknya ada di `references/paper/` dengan nama `{N}_{Author}_...pdf`. Beberapa paper (no. 7, 14, 18, 24, 25, 27) belum punya file PDF — hanya ada entri di references-paper.md. File 16 dan 17 ada tapi kosong (0 bytes), perlu di-download ulang.
-
-## Desain Sistem (Ringkas)
+## Peta repo
 
 ```
-CICIoT2023 → cleaning → random undersampling (437.853/kelas) → Gini feature selection (48→10 fitur) → Min-Max norm → Train DT/RF/XGBoost
-DataSense  → cleaning → feature alignment (interseksi fitur) → Min-Max norm (pakai param dari CICIoT2023) → Test
+documents/           # semua tulisan: proposal, progres, buku final
+  QNA.md             # rationale keputusan metodologi ("kenapa")
+  TODO.md            # task penulisan dokumen
+  1.proposal/        # dokumen proposal SPPA
+  2.progress/        # dokumen progres PA (Bab 1-5)
+  3.buku-final/      # buku final (belum diisi)
+  others/            # template panduan kampus + pengajuan judul (read-only)
+references/          # bibliografi, catatan referensi, kode referensi
+research/            # dataset, notebook, tools
+archive/             # arsip & duplikat — JANGAN dibaca kecuali diminta
+TODO.md              # task kerja umum (agents + human)
+logbook-bimbingan.md # catatan progres harian
+index.md             # master directory map
 ```
 
-Label mapping: 8 kelas CICIoT2023 × DataSense → 5 kelas bersama (DDoS, DoS, Recon, Brute Force, Benign). Kelas tanpa padanan lintas dataset dieliminasi dari evaluasi cross-dataset.
+## Routing: tugas → baca file
 
-*Generalization gap* = Macro F1_in − Macro F1_cross, dihitung per model.
+| Tugas | Baca dulu |
+|---|---|
+| Menulis/merevisi bab, proposal, atau buku | `documents/AGENTS.md` → `documents/N.*/AGENTS.md` → `notes.md` di folder itu |
+| Jawab soal "kenapa" keputusan metodologi | `documents/QNA.md` |
+| Cek daftar paper, status PDF, catatan per paper | `references/references-paper.md` |
+| Cari sumber sitasi untuk klaim tertentu | `references/references-writing.md` |
+| Lihat data & notebook eksperimen | `research/AGENTS.md` |
+| Lihat progres tugas | `TODO.md` (umum) dan `documents/TODO.md` (dokumen) |
 
+## Alat kerja
+
+- **Task management:** Linear (team `ME`) — project **PA — Cross-Dataset Evaluation
+  CICIoT2023 → DataSense**
+  (`https://linear.app/wahyudesu/project/pa-cross-dataset-evaluation-ciciot2023-datasense-8eb589e588d0`).
+  Milestone: **Pengajuan Judul → Proposal → Progress → Buku Final**.
+  Scope label issue: `references`, `research`, `documents` (judul issue juga
+  berawalan `[references]` / `[research]` / `[documents]`).
+  API key tersimpan di `~/.config/linear-api-key` (jangan di-commit); `orca linear`
+  dipakai untuk operasi issue harian, GraphQL API untuk project/milestone.
+- **Workspace utama:** Orca IDE pada repo `project-ml-ciciot2025` (main worktree
+  di `/home/wahyudesu/Workspace/project-ml-ciciot2025`).
+- **Dokumen `.docx`:** WordCraft via MCP (`wordcraft-cli mcp`, terdaftar di
+  `mcp.json`); edit lewat WordCraft, jangan ubah XML `.docx` langsung.
+
+## Aturan kerja
+
+- Di folder dokumen, `notes.md` = acuan/konteks untuk AI saat menulis ke `.docx`.
+  Dokumen `.docx` ditulis lewat WordCraft (1 docx = dokumen kerja), **bukan**
+  pipeline export markdown → docx.
+- `references/references-*.md` = isi bibliografi; jangan ubah tanpa diminta.
+  `references/paper/` di-gitignore dan folder PDF bisa kosong — status per entri
+  ada di `references-paper.md`.
+- `research/data/` isinya besar & gitignored — jangan baca isi datanya; lihat
+  `research/AGENTS.md` untuk strukturnya.
+- `archive/` dan `documents/others/` (materi resmi kampus) read-only, jangan
+  diedit dan jangan dibaca kecuali diminta.
+- Konvensi nama: lowercase, kebab-case, ASCII, tanpa spasi; folder dokumen
+  bernomor `N.nama`.
+
+## Indeks per folder
+
+- `documents/AGENTS.md` · `references/AGENTS.md` · `research/AGENTS.md` · `archive/AGENTS.md`
+- Master map: `index.md`

@@ -2,9 +2,10 @@
 type: Index
 title: Research & Experiments
 description: Notebook, data, dan tooling untuk eksperimen ML
-tags: [index, research, experiment]
+tags: [index, research]
 ---
 
-- [notebook/](notebook/) — Jupyter notebooks eksperimen
-- [data/](data/) — dataset raw dan processed
-- [tools/](tools/) — skrip bantu
+- [AGENTS.md](AGENTS.md) — aturan folder research
+- [data/](data/) — dataset raw dan processed (lihat [data/AGENTS.md](data/AGENTS.md))
+- [notebook/](notebook/) — notebook eksperimen (`data_processsing.ipynb`)
+- [tools/](tools/) — `unpack_dataset.py`

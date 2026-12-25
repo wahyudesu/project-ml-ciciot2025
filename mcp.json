@@ -4,6 +4,11 @@
       "name": "zotero", "type": "stdio", "isActive": true,
       "command": "zotero-mcp", "args": [],
       "env": { "ZOTERO_LOCAL": "true" }
+    },
+    "wordcraft": {
+      "name": "wordcraft", "type": "stdio", "isActive": true,
+      "command": "wordcraft-cli",
+      "args": ["mcp", "--automation-read-root", "/home/wahyudesu/Workspace", "--automation-read-root", "/home/wahyudesu/orca/workspaces/project-ml-ciciot2025", "--automation-write-root", "/home/wahyudesu/Workspace", "--automation-write-root", "/home/wahyudesu/orca/workspaces/project-ml-ciciot2025", "--when-closed", "headless"]
     }
   }
 }

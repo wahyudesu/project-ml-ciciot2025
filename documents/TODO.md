@@ -1,3 +1,7 @@
+# TODO — Penulisan Dokumen
+
+Task khusus penulisan dokumen. Task kerja umum ada di [../TODO.md](../TODO.md).
+
 ## docs
 - [x] gap penelitian dalam bentuk tabel
 

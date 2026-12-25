@@ -1,17 +1,25 @@
-# AGENTS.md - references/
+# AGENTS.md — references/
 
-Folder ini menyimpan referensi penelitian untuk proyek IoT intrusion detection berbasis ML (dataset CICIoT2023 & DataSense).
+Kumpulan referensi penelitian (CICIoT2023 & DataSense).
 
-## Isi Folder
+## Isi folder
 
 | File | Keterangan |
-|------|------------|
-| `references-paper.md` | Bibliografi 15 paper (8 kategori: dataset, ML IoT, survey IDS, class imbalance, feature selection, ensemble, dll.) |
-| `references-code.md` | Link 3 repo GitHub referensi implementasi (FarihaAnis, plumpmonkey, jorgesandoval) |
-| `references-workflow.md` | Screenshot/ilustrasi workflow dari paper |
+|---|---|
+| `references-paper.md` | Bibliografi 29 paper [1]-[29] + status PDF & catatan per paper |
+| `references-code.md` | 3 repo GitHub referensi implementasi + notebook EDA IIoT 2025 |
+| `references-writing.md` | Pemetaan kebutuhan sitasi → nomor paper |
+| `references-workflow.md` | Screenshot workflow dari paper |
 | `references-proposal.png` | Gambar untuk proposal |
+| `code/` | Notebook referensi: `iiot-2025-eda-preprocessing.ipynb` |
+| `paper/` | PDF paper lokal (gitignored; bisa kosong — cek status di `references-paper.md`) |
 
 ## Hubungan dengan Folder Lain
 
-- → `books/`: paper digunakan sebagai bibliografi publikasi
-- → `research/`: repo kode dijadikan referensi pipeline & notebook eksperimen
+- → `documents/`: bibliografi & dasar teori untuk penulisan
+- → `research/`: kode referensi untuk pipeline & notebook eksperimen
+
+## Aturan
+
+- Sitasi `[N]` di tulisan merujuk nomor entri di `references-paper.md`.
+- Jangan ubah isi `references-*.md` tanpa diminta.

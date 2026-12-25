@@ -1,13 +1,16 @@
 ---
 type: Index
-title: Books & Drafts
-description: Draft penulisan, rencana, dan dokumen buku penelitian
-tags: [index, books]
+title: Documents
+description: Proposal, progres, dan buku final PA
+tags: [index, documents]
 ---
 
-- [PLAN.md](PLAN.md) — rencana dan prioritas
-- [TODO.md](TODO.md) — task list
-- [QNA.md](QNA.md) — pertanyaan dan jawaban riset
-- [brainstorming-v1.md](brainstorming-v1.md) — ide awal
-- [proposal/](proposal/) — dokumen proposal
-- [buku/](buku/) — draft buku
+# Documents
+
+- [AGENTS.md](AGENTS.md) — aturan folder documents
+- [1.proposal/](1.proposal/) — proposal SPPA (lihat [AGENTS.md](1.proposal/AGENTS.md))
+- [2.progress/](2.progress/) — progres PA / Bab 1-5 (lihat [AGENTS.md](2.progress/AGENTS.md))
+- [3.buku-final/](3.buku-final/) — buku final, belum diisi
+- [others/](others/) — template panduan kampus + pengajuan judul (read-only)
+- [QNA.md](QNA.md) — rationale metodologi
+- [TODO.md](TODO.md) — task penulisan dokumen
