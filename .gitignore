@@ -3,8 +3,9 @@ research/data/*.zip
 research/data/*.tar.xz
 research/data/*.tar.gz
 research/data/*.tar.bz2
-research/data/raw_files/
-research/data/processed_files/
+research/data/raw_files/ciciot2023/
+research/data/processed_files/ciciot2023/
+research/data/processed_files/models/
 
 # Tools archives
 research/tools/*.tar.xz
@@ -27,8 +28,9 @@ __pycache__/
 venv/
 .venv/
 
-# Jupyter
+# Jupyter / marimo
 .ipynb_checkpoints/
+__marimo__/
 
 # VS Code
 .vscode/

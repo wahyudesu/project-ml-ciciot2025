@@ -1,0 +1,6 @@
+research/data/processed_files/datasense2025/** filter=lfs diff=lfs merge=lfs -text
+research/data/raw_files/attack_data/** filter=lfs diff=lfs merge=lfs -text
+research/data/raw_files/benign_data/** filter=lfs diff=lfs merge=lfs -text
+research/data/processed_files/attack_data/** filter=lfs diff=lfs merge=lfs -text
+research/data/processed_files/benign_data/** filter=lfs diff=lfs merge=lfs -text
+research/data/processed_files/all_attack_benign_samples.tar.xz filter=lfs diff=lfs merge=lfs -text
